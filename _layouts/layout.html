@@ -3,22 +3,10 @@ layout: body
 ---
 {% include nav.html %}
 
-{% if page.splashtitle %}
-<div class="splash">
-  <div class="splash-wrapper">
-    <div class="splash-copy">
-      <h1>{{page.splashtitle}}</h1>
-      <p>{{page.splashbyline}}</p>
-    </div>
-    <div id="hero-image">
-      <img src="/images/oscar-kyle.jpg" alt="Oscar R. Kyle">
-    </div>
+<main class="site-content">
+  <div class="content-inner page-content">
+    {% include logo.html %}
+
+    {{ content }}
   </div>
-  <div class="dots"></div>
-</div>
-{% endif %}
-
-<section class="content">
-  {{ content }}
-</section>
-
+</main>

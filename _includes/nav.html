@@ -1,6 +1,56 @@
-<nav>
-  <ul>
-    <li id="home_link"><a href="/">home</a></li>
-    <li><a href="mailto:vrx502@york.ac.uk">contact</a></li>
-  </ul>
+<nav class="corner-nav">
+  <a href="/works/" class="nav-tl {% if page.url == '/works.html' or page.url == '/works/' %}active{% endif %}">Works</a>
+  <a href="/" class="nav-tr {% if page.url == '/' or page.url == '/index.html' %}active{% endif %}">About</a>
+  <a href="mailto:vrx502@york.ac.uk" class="nav-bl">Contact</a>
+  <a href="https://instagram.com" class="nav-br" target="_blank" rel="noopener">Socials</a>
 </nav>
+
+<!-- The Dashed Frame -->
+<div class="frame" id="borderFrame" aria-hidden="true">
+  <div class="frame__edge frame__edge--top"></div>
+  <div class="frame__edge frame__edge--bottom"></div>
+  <div class="frame__edge frame__edge--left"></div>
+  <div class="frame__edge frame__edge--right"></div>
+</div>
+
+<!-- Frame hover lightning effect -->
+<script>
+(function() {
+  var frame = document.getElementById('borderFrame');
+  if (!frame) return;
+
+  // Make the frame detect pointer events for hover
+  frame.style.pointerEvents = 'auto';
+
+  frame.addEventListener('mouseenter', function() {
+    frame.classList.add('frame--hover');
+  });
+
+  frame.addEventListener('mouseleave', function() {
+    frame.classList.remove('frame--hover');
+  });
+
+  // Allow clicks to pass through the frame center
+  // but edges still catch hover
+  var edges = frame.querySelectorAll('.frame__edge');
+  edges.forEach(function(edge) {
+    edge.style.pointerEvents = 'auto';
+  });
+
+  // The frame itself should not block content clicks
+  frame.style.pointerEvents = 'none';
+  edges.forEach(function(edge) {
+    edge.style.pointerEvents = 'auto';
+  });
+
+  // Propagate hover from edges to parent frame
+  edges.forEach(function(edge) {
+    edge.addEventListener('mouseenter', function() {
+      frame.classList.add('frame--hover');
+    });
+    edge.addEventListener('mouseleave', function() {
+      frame.classList.remove('frame--hover');
+    });
+  });
+})();
+</script>
