@@ -1,0 +1,11 @@
+permalink: /posts/:title/
+name: Oscar R. Kyle
+url: https://oscarrkyle.com
+description: Music producer, mixer, and bass player.
+future: true
+plugins:
+  - jekyll-redirect-from
+collections:
+  weeks:
+    output: true
+    permalink: /posts/:title
