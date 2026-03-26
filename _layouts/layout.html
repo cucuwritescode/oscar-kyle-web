@@ -10,3 +10,109 @@ layout: body
     {{ content }}
   </div>
 </main>
+
+<script>
+// ========================================
+// Logo scroll-shrink with hysteresis
+// ========================================
+(function() {
+  var logo = document.querySelector('.logo-container');
+  if (!logo) return;
+
+  var shrinkAt = 100;
+  var expandAt = 40;
+  var isCompact = false;
+  var ticking = false;
+
+  function onScroll() {
+    if (!ticking) {
+      window.requestAnimationFrame(function() {
+        var y = window.scrollY;
+        if (!isCompact && y > shrinkAt) {
+          logo.classList.add('logo--compact');
+          isCompact = true;
+        } else if (isCompact && y < expandAt) {
+          logo.classList.remove('logo--compact');
+          isCompact = false;
+        }
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+})();
+
+// ========================================
+// Section Reveal on Scroll (IntersectionObserver)
+// ========================================
+(function() {
+  // Auto-tag h2 section headings and content blocks for reveal
+  var sections = document.querySelectorAll('.site-content h2, .site-content .section-heading, .site-content hr');
+  sections.forEach(function(el) {
+    el.classList.add('section-reveal');
+  });
+
+  if (!('IntersectionObserver' in window)) {
+    // Fallback: show everything
+    document.querySelectorAll('.section-reveal').forEach(function(el) {
+      el.classList.add('revealed');
+    });
+    return;
+  }
+
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('revealed');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.section-reveal').forEach(function(el) {
+    observer.observe(el);
+  });
+})();
+
+// ========================================
+// Parallax Text Effect on Headings
+// ========================================
+(function() {
+  var headings = document.querySelectorAll('.site-content h1, .site-content h2');
+  headings.forEach(function(h) { h.classList.add('parallax-heading'); });
+
+  if (!headings.length) return;
+
+  var ticking = false;
+  window.addEventListener('scroll', function() {
+    if (!ticking) {
+      window.requestAnimationFrame(function() {
+        var scrollY = window.scrollY;
+        headings.forEach(function(h) {
+          var rect = h.getBoundingClientRect();
+          var center = rect.top + rect.height / 2;
+          var viewCenter = window.innerHeight / 2;
+          var offset = (center - viewCenter) * 0.04;
+          h.style.transform = 'translateY(' + offset + 'px)';
+        });
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+})();
+
+// ========================================
+// Logo click: scroll to top
+// ========================================
+(function() {
+  var logo = document.querySelector('.logo-container');
+  if (logo) {
+    logo.addEventListener('click', function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+})();
+</script>
